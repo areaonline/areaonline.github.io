@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAREE SOCIEDADE DE CRÉDITO DIRETO S.A.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a3a5c;
+            --primary-light: #2a5a8c;
+            --secondary: #00b4d8;
+            --accent: #ff6b35;
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(0,180,216,0.1);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.15);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-badge i {
+            color: var(--success);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0096b4;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,180,216,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(0,180,216,0.1);
+            color: var(--secondary);
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image .img-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(26,58,92,0.2);
+        }
+
+        .about-image .img-card i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .about-image .img-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image .img-card p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .info-list li i {
+            color: var(--secondary);
+            margin-top: 0.25rem;
+            font-size: 1.1rem;
+        }
+
+        .info-list li strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-list li span {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 1px solid var(--light-gray);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--secondary);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .service-card ul {
+            margin-top: 1rem;
+            padding-left: 1.2rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .service-card ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Licenses Section */
+        .licenses {
+            background: white;
+        }
+
+        .licenses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .license-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .license-card::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .license-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .license-badge i {
+            color: var(--success);
+        }
+
+        .license-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .license-card p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .license-card .license-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .license-card .license-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .license-card.featured {
+            background: linear-gradient(135deg, var(--secondary), #00d4aa);
+        }
+
+        .license-card.featured .license-badge {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* Legal Section (Privacy & Terms) */
+        .legal {
+            background: var(--light);
+        }
+
+        .legal-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .legal-tab {
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            border: 2px solid var(--light-gray);
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .legal-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .legal-tab:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .legal-tab.active:hover {
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .legal-content {
+            display: none;
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--light-gray);
+        }
+
+        .legal-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .legal-content h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .legal-content h4 {
+            color: var(--primary-light);
+            font-size: 1.1rem;
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .legal-content p, .legal-content li {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 0.75rem;
+        }
+
+        .legal-content ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .legal-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-content .last-update {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .legal-content .last-update i {
+            color: var(--secondary);
+        }
+
+        .legal-content .highlight-box {
+            background: linear-gradient(135deg, rgba(0,180,216,0.05), rgba(0,180,216,0.1));
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .legal-content .highlight-box p {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            text-align: left;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p, .contact-card a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-col p, .footer-col a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            line-height: 2;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--secondary);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,180,216,0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #0096b4;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .legal-content {
+                padding: 1.5rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Print styles */
+        @media print {
+            .navbar, .back-to-top, .btn-group, .hero-stats {
+                display: none !important;
+            }
+            .hero {
+                margin-top: 0;
+                padding: 2rem;
+            }
+            section {
+                padding: 2rem 0;
+                page-break-inside: avoid;
+            }
+            .legal-content {
+                display: block !important;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-building-columns"></i>
+                MAREE
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#licencas">Licenças</a></li>
+                <li><a href="#legal">Privacidade & Termos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-shield-check"></i>
+                Instituição Financeira Autorizada pelo Banco Central
+            </div>
+            <h1>MAREE SOCIEDADE DE CRÉDITO DIRETO S.A.</h1>
+            <p class="subtitle">Inovação e segurança em serviços financeiros para impulsionar o seu negócio e o seu futuro</p>
+            <div class="btn-group">
+                <a href="#servicos" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    Conheça Nossos Serviços
+                </a>
+                <a href="#contato" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i>
+                    Fale Conosco
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">SCD</div>
+                    <div class="stat-label">Sociedade de Crédito Direto</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2022</div>
+                    <div class="stat-label">Fundação</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">SP</div>
+                    <div class="stat-label">Sede em São Paulo</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Quem Somos</span>
+                <h2>Sobre a Empresa</h2>
+                <p>Conheça a MAREE SOCIEDADE DE CRÉDITO DIRETO S.A. e nosso compromisso com a inovação financeira</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="img-card">
+                        <i class="fas fa-landmark"></i>
+                        <h3>MAREE SCD</h3>
+                        <p>Autorizada pelo Banco Central do Brasil a operar como Sociedade de Crédito Direto, oferecendo soluções financeiras modernas e seguras.</p>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <h3>Uma Instituição do Futuro</h3>
+                    <p>A <strong>MAREE SOCIEDADE DE CRÉDITO DIRETO S.A.</strong> é uma instituição financeira autorizada pelo Banco Central do Brasil a operar como Sociedade de Crédito Direto (SCD), na forma da Resolução CMN nº 4.656/2018 e alterações posteriores.</p>
+                    <p>Com sede na capital paulista, a MAREE combina tecnologia de ponta com rigorosos padrões de governança e compliance para oferecer serviços financeiros seguros, transparentes e acessíveis.</p>
+                    <ul class="info-list">
+                        <li>
+                            <i class="fas fa-id-card"></i>
+                            <div>
+                                <strong>CNPJ</strong>
+                                <span>48.751.854/0001-36</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-building"></i>
+                            <div>
+                                <strong>Razão Social</strong>
+                                <span>MAREE SOCIEDADE DE CRÉDITO DIRETO S.A.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Endereço</strong>
+                                <span>Av. Brig. Faria Lima, 949, Conj. 601 - Parte, Pinheiros, São Paulo/SP, CEP 05426-100</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <strong>Data de Fundação</strong>
+                                <span>29 de novembro de 2022</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Situação Cadastral</strong>
+                                <span>Ativa na Receita Federal</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-balance-scale"></i>
+                            <div>
+                                <strong>Natureza Jurídica</strong>
+                                <span>Sociedade Anônima Fechada</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servicos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nossos Serviços</span>
+                <h2>Serviços Oferecidos</h2>
+                <p>Soluções financeiras completas para atender às suas necessidades com segurança e agilidade</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding-dollar"></i>
+                    </div>
+                    <h3>Operações de Crédito</h3>
+                    <p>Concessão de crédito com recursos próprios, de forma digital e sem intermediação de outras instituições, conforme autorização do Banco Central.</p>
+                    <ul>
+                        <li>Empréstimos pessoais</li>
+                        <li>Financiamentos</li>
+                        <li>Crédito para empresas</li>
+                        <li>Análise de risco personalizada</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Emissão de Instrumento de Pagamento Pós-Pago</h3>
+                    <p>Autorização para emissão de cartão de crédito e outros instrumentos de pagamento pós-pago, facilitando o dia a dia dos nossos clientes.</p>
+                    <ul>
+                        <li>Cartões de crédito</li>
+                        <li>Instrumentos pós-pago digitais</li>
+                        <li>Programas de fidelidade</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Análise e Cobrança de Crédito</h3>
+                    <p>Prestação de serviços de análise e cobrança de crédito para terceiros, utilizando tecnologia avançada e modelos preditivos.</p>
+                    <ul>
+                        <li>Análise de risco de crédito</li>
+                        <li>Cobrança administrativa</li>
+                        <li>Recuperação de crédito</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3>Consulta a Serviços de Proteção ao Crédito</h3>
+                    <p>Consultas a bases de dados de proteção ao crédito para análise cadastral e avaliação de risco, em conformidade com a legislação vigente.</p>
+                    <ul>
+                        <li>Consultas ao SCR/BCB</li>
+                        <li>Consultas a órgãos de proteção ao crédito</li>
+                        <li>Análise cadastral completa</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3>Atividades de Cobranças e Informações Cadastrais</h3>
+                    <p>Serviços especializados de cobrança e gestão de informações cadastrais, garantindo eficiência e conformidade legal.</p>
+                    <ul>
+                        <li>Cobrança de dívidas</li>
+                        <li>Gestão de informações cadastrais</li>
+                        <li>Relatórios de adimplência</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Tecnologia e Inovação</h3>
+                    <p>Desenvolvimento e licenciamento de programas de computador customizáveis, consultoria em TI e suporte técnico especializado.</p>
+                    <ul>
+                        <li>Desenvolvimento de software financeiro</li>
+                        <li>Consultoria em tecnologia</li>
+                        <li>Suporte técnico especializado</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Licenses Section -->
+    <section class="licenses" id="licencas">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Regulamentação</span>
+                <h2>Licenças e Autorizações</h2>
+                <p>Operamos em total conformidade com as normas do Banco Central do Brasil e do Conselho Monetário Nacional</p>
+            </div>
+            <div class="licenses-grid">
+                <div class="license-card featured">
+                    <div class="license-badge">
+                        <i class="fas fa-certificate"></i>
+                        Autorização Principal
+                    </div>
+                    <h3>Sociedade de Crédito Direto (SCD)</h3>
+                    <p>Autorização para funcionamento como Sociedade de Crédito Direto, concedida pelo Banco Central do Brasil, permitindo a realização de operações de crédito com recursos próprios.</p>
+                    <div class="license-meta">
+                        <span><i class="fas fa-gavel"></i> Resolução CMN nº 4.656/2018</span>
+                        <span><i class="fas fa-building-columns"></i> Banco Central do Brasil</span>
+                        <span><i class="fas fa-check-double"></i> Autorização de Funcionamento</span>
+                    </div>
+                </div>
+                <div class="license-card">
+                    <div class="license-badge">
+                        <i class="fas fa-credit-card"></i>
+                        Serviço Adicional
+                    </div>
+                    <h3>Emissão de Instrumento Pós-Pago</h3>
+                    <p>Autorização para emissão de instrumento de pagamento pós-pago (cartão de crédito), ampliando as opções de pagamento para nossos clientes.</p>
+                    <div class="license-meta">
+                        <span><i class="fas fa-gavel"></i> Resolução BCB nº 80/2021</span>
+                        <span><i class="fas fa-building-columns"></i> Banco Central do Brasil</span>
+                    </div>
+                </div>
+                <div class="license-card">
+                    <div class="license-badge">
+                        <i class="fas fa-user-shield"></i>
+                        Compliance
+                    </div>
+                    <h3>Prevenção à Lavagem de Dinheiro (PLDFT)</h3>
+                    <p>Adesão integral às normas de Prevenção e Combate à Lavagem de Dinheiro e ao Financiamento do Terrorismo, em conformidade com a Resolução CMN nº 4.893/2021.</p>
+                    <div class="license-meta">
+                        <span><i class="fas fa-gavel"></i> Resolução CMN nº 4.893/2021</span>
+                        <span><i class="fas fa-shield-alt"></i> COAF / Banco Central</span>
+                    </div>
+                </div>
+                <div class="license-card">
+                    <div class="license-badge">
+                        <i class="fas fa-lock"></i>
+                        Proteção de Dados
+                    </div>
+                    <h3>Lei Geral de Proteção de Dados (LGPD)</h3>
+                    <p>Total conformidade com a Lei nº 13.709/2018, garantindo a privacidade e a proteção dos dados pessoais de nossos clientes e usuários.</p>
+                    <div class="license-meta">
+                        <span><i class="fas fa-gavel"></i> Lei nº 13.709/2018</span>
+                        <span><i class="fas fa-user-lock"></i> ANPD</span>
+                    </div>
+                </div>
+                <div class="license-card">
+                    <div class="license-badge">
+                        <i class="fas fa-search"></i>
+                        Transparência
+                    </div>
+                    <h3>Registro no SCR - Banco Central</h3>
+                    <p>Registro e operação no Sistema de Informações de Crédito (SCR) do Banco Central, assegurando transparência nas operações de crédito.</p>
+                    <div class="license-meta">
+                        <span><i class="fas fa-gavel"></i> Resolução CMN nº 5.037/2024</span>
+                        <span><i class="fas fa-database"></i> SCR / Banco Central</span>
+                    </div>
+                </div>
+                <div class="license-card">
+                    <div class="license-badge">
+                        <i class="fas fa-file-contract"></i>
+                        Regulamentação
+                    </div>
+                    <h3>Código de Defesa do Consumidor</h3>
+                    <p>Compromisso integral com as normas do Código de Defesa do Consumidor (Lei nº 8.078/1990), assegurando os direitos de nossos clientes.</p>
+                    <div class="license-meta">
+                        <span><i class="fas fa-gavel"></i> Lei nº 8.078/1990</span>
+                        <span><i class="fas fa-balance-scale"></i> Senacon / Procons</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legal Section (Privacy & Terms) -->
+    <section class="legal" id="legal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Documentos Legais</span>
+                <h2>Política de Privacidade e Termos de Uso</h2>
+                <p>Transparência e segurança na relação com nossos clientes e usuários</p>
+            </div>
+            <div class="legal-tabs">
+                <button class="legal-tab active" onclick="showTab('privacy')">
+                    <i class="fas fa-user-shield"></i> Política de Privacidade
+                </button>
+                <button class="legal-tab" onclick="showTab('terms')">
+                    <i class="fas fa-file-contract"></i> Termos de Uso
+                </button>
+            </div>
+
+            <!-- Privacy Policy -->
+            <div class="legal-content active" id="privacy">
+                <div class="last-update">
+                    <i class="fas fa-clock"></i>
+                    Última atualização: 03 de julho de 2026
+                </div>
+
+                <h3>Política de Privacidade</h3>
+                <p>A <strong>MAREE SOCIEDADE DE CRÉDITO DIRETO S.A.</strong> ("MAREE", "nós", "nosso"), inscrita no CNPJ sob o nº 48.751.854/0001-36, valoriza a privacidade e a proteção dos dados pessoais de seus clientes, usuários e visitantes. Esta Política de Privacidade descreve como coletamos, utilizamos, armazenamos, compartilhamos e protegemos suas informações, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e demais normas aplicáveis.</p>
+
+                <h4>1. Dados Coletados</h4>
+                <p>Podemos coletar os seguintes tipos de dados pessoais:</p>
+                <ul>
+                    <li><strong>Dados de identificação:</strong> nome completo, CPF, RG, data de nascimento, filiação, estado civil e nacionalidade;</li>
+                    <li><strong>Dados de contato:</strong> endereço residencial, telefone, e-mail;</li>
+                    <li><strong>Dados financeiros:</strong> renda, patrimônio, dados bancários, histórico de crédito e informações de transações;</li>
+                    <li><strong>Dados de navegação:</strong> endereço IP, cookies, dados de acesso e interação com nossos sistemas;</li>
+                    <li><strong>Dados sensíveis:</strong> quando necessário e com base em fundamento legal adequado, podemos coletar dados sensíveis, sempre com o seu consentimento específico.</li>
+                </ul>
+
+                <h4>2. Base Legal para o Tratamento</h4>
+                <p>O tratamento de dados pessoais pela MAREE fundamenta-se nas seguintes bases legais:</p>
+                <ul>
+                    <li>Cumprimento de obrigações legais e regulatórias (incluindo normas do Banco Central);</li>
+                    <li>Execução de contrato ou procedimentos preliminares relacionados;</li>
+                    <li>Exercício regular de direitos em processos judiciais, administrativos ou arbitrais;</li>
+                    <li>Consentimento do titular, quando aplicável;</li>
+                    <li>Legítimo interesse, resguardados os direitos e liberdades fundamentais do titular.</li>
+                </ul>
+
+                <h4>3. Finalidades do Tratamento</h4>
+                <p>Utilizamos seus dados pessoais para as seguintes finalidades:</p>
+                <ul>
+                    <li>Análise e concessão de crédito;</li>
+                    <li>Cadastro e manutenção de relacionamento;</li>
+                    <li>Cumprimento de obrigações legais e regulatórias;</li>
+                    <li>Prevenção à lavagem de dinheiro e financiamento ao terrorismo (PLDFT);</li>
+                    <li>Consultas a órgãos de proteção ao crédito e ao SCR/BCB;</li>
+                    <li>Comunicação e atendimento ao cliente;</li>
+                    <li>Marketing e oferta de produtos e serviços (com possibilidade de oposição);</li>
+                    <li>Segurança, prevenção de fraudes e proteção do crédito.</li>
+                </ul>
+
+                <h4>4. Compartilhamento de Dados</h4>
+                <p>Podemos compartilhar seus dados com:</p>
+                <ul>
+                    <li><strong>Banco Central do Brasil:</strong> para cumprimento de obrigações regulatórias, incluindo o SCR;</li>
+                    <li><strong>Órgãos de proteção ao crédito:</strong> Serasa, SPC, Boa Vista, entre outros;</li>
+                    <li><strong>Empresas do mesmo grupo econômico:</strong> para fins de análise de risco e oferta de produtos;</li>
+                    <li><strong>Prestadores de serviço:</strong> sob contrato de confidencialidade e apenas para finalidades específicas;</li>
+                    <li><strong>Autoridades públicas:</strong> quando exigido por lei ou ordem judicial.</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <p><i class="fas fa-info-circle"></i> <strong>Importante:</strong> O titular autoriza, por 24 (vinte e quatro) meses a partir da data de cadastro, automaticamente renováveis por igual período, a MAREE a obter seu relatório de crédito pessoal e/ou comercial junto a terceiros, incluindo Receita Federal, CCS, agências de proteção ao crédito e SCR/BCB.</p>
+                </div>
+
+                <h4>5. Direitos do Titular</h4>
+                <p>Em conformidade com a LGPD, você tem os seguintes direitos:</p>
+                <ul>
+                    <li>Confirmação da existência de tratamento de dados;</li>
+                    <li>Acesso aos dados pessoais tratados;</li>
+                    <li>Correção de dados incompletos, inexatos ou desatualizados;</li>
+                    <li>Anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos;</li>
+                    <li>Portabilidade dos dados;</li>
+                    <li>Eliminação dos dados pessoais tratados com base no consentimento;</li>
+                    <li>Informação sobre entidades com as quais seus dados foram compartilhados;</li>
+                    <li>Informação sobre a possibilidade de não fornecer consentimento e suas consequências;</li>
+                    <li>Revogação do consentimento.</li>
+                </ul>
+
+                <h4>6. Segurança da Informação</h4>
+                <p>Adotamos medidas técnicas, administrativas e organizacionais adequadas para proteger seus dados pessoais contra acessos não autorizados, situações acidentais ou ilícitas de destruição, perda, alteração, comunicação ou qualquer forma de tratamento inadequado ou ilícito.</p>
+
+                <h4>7. Encarregado de Dados (DPO)</h4>
+                <p>Para exercer seus direitos ou esclarecer dúvidas sobre esta Política, entre em contato com nosso Encarregado de Dados:</p>
+                <ul>
+                    <li><strong>E-mail:</strong> privacidade@maree.com.br</li>
+                    <li><strong>Endereço:</strong> Av. Brig. Faria Lima, 949, Conj. 601 - Parte, Pinheiros, São Paulo/SP, CEP 05426-100</li>
+                </ul>
+
+                <h4>8. Alterações na Política</h4>
+                <p>Esta Política de Privacidade pode ser atualizada periodicamente. Recomendamos que a consulte regularmente. Alterações significativas serão comunicadas por meio de nossos canais oficiais.</p>
+            </div>
+
+            <!-- Terms of Use -->
+            <div class="legal-content" id="terms">
+                <div class="last-update">
+                    <i class="fas fa-clock"></i>
+                    Última atualização: 03 de julho de 2026
+                </div>
+
+                <h3>Termos e Condições de Uso</h3>
+                <p>Os presentes Termos e Condições de Uso ("Termos") regem o acesso e a utilização dos serviços, sites, aplicativos e demais canais digitais da <strong>MAREE SOCIEDADE DE CRÉDITO DIRETO S.A.</strong> ("MAREE"), inscrita no CNPJ sob o nº 48.751.854/0001-36. Ao acessar ou utilizar nossos serviços, você concorda com estes Termos.</p>
+
+                <h4>1. Objeto</h4>
+                <p>A MAREE é uma Sociedade de Crédito Direto (SCD), autorizada pelo Banco Central do Brasil a realizar operações de crédito com recursos próprios, emissão de instrumentos de pagamento pós-pago e prestação de serviços financeiros conexos, conforme regulamentação aplicável.</p>
+
+                <h4>2. Cadastro e Elegibilidade</h4>
+                <p>Para utilizar nossos serviços, você deve:</p>
+                <ul>
+                    <li>Ser pessoa física maior de 18 anos ou pessoa jurídica regularmente constituída;</li>
+                    <li>Possuir CPF ou CNPJ válido e regular perante a Receita Federal;</li>
+                    <li>Fornecer informações verdadeiras, precisas e atualizadas;</li>
+                    <li>Manter seus dados cadastrais sempre atualizados;</li>
+                    <li>Ser aprovado em nossa análise de crédito e cadastral, quando aplicável.</li>
+                </ul>
+
+                <h4>3. Obrigações do Usuário</h4>
+                <p>Ao utilizar nossos serviços, você se compromete a:</p>
+                <ul>
+                    <li>Fornecer informações verdadeiras, completas e atualizadas;</li>
+                    <li>Não utilizar nossos serviços para fins ilícitos ou não autorizados;</li>
+                    <li>Manter a confidencialidade de suas senhas e dados de acesso;</li>
+                    <li>Notificar imediatamente a MAREE sobre qualquer uso não autorizado de sua conta;</li>
+                    <li>Não praticar atos que possam comprometer a segurança ou integridade de nossos sistemas;</li>
+                    <li>Cumprir integralmente as obrigações assumidas nos contratos firmados.</li>
+                </ul>
+
+                <h4>4. Análise de Crédito e SCR</h4>
+                <p>Você autoriza a MAREE a:</p>
+                <ul>
+                    <li>Realizar consultas em bases de dados públicas e privadas para verificar a veracidade dos dados informados;</li>
+                    <li>Obter seu relatório de crédito pessoal e/ou comercial junto a terceiros, incluindo Receita Federal, CCS, agências de proteção ao crédito e SCR/BCB;</li>
+                    <li>Registrar informações sobre suas operações no Sistema de Informações de Crédito (SCR) do Banco Central;</li>
+                    <li>Compartilhar seus dados com empresas do mesmo grupo econômico para fins de análise de risco.</li>
+                </ul>
+                <p>Esta autorização é válida por 24 (vinte e quatro) meses, automaticamente renováveis por igual período, conforme regulamentação do Banco Central.</p>
+
+                <h4>5. Tarifas e Custos</h4>
+                <p>Os valores das tarifas e custos relativos aos serviços prestados pela MAREE estão disponíveis em nosso site e na página do Banco Central do Brasil (www.bcb.gov.br/fis/tarifas). As tarifas podem ser atualizadas conforme autorização do Banco Central, sendo sempre comunicadas previamente aos clientes.</p>
+
+                <h4>6. Propriedade Intelectual</h4>
+                <p>Todos os direitos de propriedade intelectual relacionados aos nossos serviços, sites, aplicativos, marcas, logotipos e conteúdos são de propriedade exclusiva da MAREE ou de seus licenciadores. O uso não autorizado é estritamente proibido.</p>
+
+                <h4>7. Limitação de Responsabilidade</h4>
+                <p>A MAREE não será responsável por:</p>
+                <ul>
+                    <li>Danos decorrentes de uso inadequado ou não autorizado de nossos serviços;</li>
+                    <li>Problemas técnicos de terceiros ou de infraestrutura de internet;</li>
+                    <li>Atos de força maior ou caso fortuito;</li>
+                    <li>Informações incorretas fornecidas pelo usuário;</li>
+                    <li>Interrupções temporárias para manutenção ou atualização dos sistemas.</li>
+                </ul>
+
+                <h4>8. Rescisão e Suspensão</h4>
+                <p>A MAREE poderá suspender ou rescindir o acesso aos serviços em caso de:</p>
+                <ul>
+                    <li>Violação destes Termos;</li>
+                    <li>Utilização de informações falsas ou fraudulentas;</li>
+                    <li>Atividades suspeitas ou que indiquem risco de fraude ou lavagem de dinheiro;</li>
+                    <li>Determinação de autoridade competente.</li>
+                </ul>
+
+                <h4>9. Lei Aplicável e Foro</h4>
+                <p>Estes Termos são regidos pelas leis da República Federativa do Brasil. Para dirimir quaisquer controvérsias, fica eleito o foro da Comarca de São Paulo/SP, com exclusão de qualquer outro, por mais privilegiado que seja.</p>
+
+                <h4>10. Disposições Gerais</h4>
+                <p>A tolerância de qualquer violação destes Termos não constituirá renúncia aos direitos da MAREE nem impedirá a exigência futura do seu cumprimento. Caso qualquer disposição destes Termos seja considerada inválida, as demais permanecerão em pleno vigor.</p>
+
+                <div class="highlight-box">
+                    <p><i class="fas fa-exclamation-triangle"></i> <strong>Atenção:</strong> A MAREE não é uma instituição bancária e não está coberta pelo Fundo Garantidor de Créditos (FGC). As operações de crédito realizadas pela MAREE utilizam recursos próprios da instituição.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contato">
+        <div class="container">
+            <span class="section-tag" style="background: rgba(255,255,255,0.15); color: white;">Fale Conosco</span>
+            <h2>Entre em Contato</h2>
+            <p>Estamos à disposição para esclarecer dúvidas, receber sugestões e atender nossos clientes com excelência.</p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Endereço</h3>
+                    <p>Av. Brig. Faria Lima, 949, Conj. 601 - Parte<br>Pinheiros, São Paulo/SP<br>CEP 05426-100</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Atendimento</h3>
+                    <p>Atendimento ao cliente:<br>Disponível em nossos canais digitais</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>E-mail</h3>
+                    <p><a href="mailto:atendimento@maree.com.br">atendimento@maree.com.br</a></p>
+                    <p><a href="mailto:privacidade@maree.com.br">privacidade@maree.com.br</a><br>(DPO - Privacidade)</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-building-columns"></i>
+                    <h3>Regulador</h3>
+                    <p>Banco Central do Brasil<br>Atendimento: 145<br><a href="https://www.bcb.gov.br" target="_blank">www.bcb.gov.br</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fas fa-building-columns"></i> MAREE SCD</h4>
+                <p>MAREE SOCIEDADE DE CRÉDITO DIRETO S.A.<br>CNPJ: 48.751.854/0001-36<br>Autorizada pelo Banco Central do Brasil.</p>
+                
+            </div>
+            <div class="footer-col">
+                <h4>Links Úteis</h4>
+                <a href="#sobre">Sobre a Empresa</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#licencas">Licenças</a>
+                <a href="#legal">Política de Privacidade</a>
+                <a href="#legal">Termos de Uso</a>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <p>Av. Brig. Faria Lima, 949, Conj. 601 - Parte<br>Pinheiros, São Paulo/SP<br>CEP 05426-100</p>
+                <a href="mailto:atendimento@maree.com.br">atendimento@maree.com.br</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MAREE SOCIEDADE DE CRÉDITO DIRETO S.A. - Todos os direitos reservados. | CNPJ 48.751.854/0001-36</p>
+            <p style="margin-top: 0.5rem;">Este site é meramente informativo e não constitui oferta de produtos ou serviços financeiros.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Legal Tabs
+        function showTab(tabId) {
+            document.querySelectorAll('.legal-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.legal-content').forEach(content => content.classList.remove('active'));
+
+            event.target.closest('.legal-tab').classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({top: targetPosition, behavior: 'smooth'});
+                }
+            });
+        });
+    </script>
+</body>
+</html>
